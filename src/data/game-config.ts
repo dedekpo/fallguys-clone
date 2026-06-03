@@ -1,15 +1,17 @@
+import { type Vec3Tuple } from '../core/math/vec'
+
 export const GAME_CONFIG = {
   SCENE: {
     BACKGROUND_COLOR: '#1b2030',
-    ORBIT_TARGET: [0, 1, 0] as [number, number, number],
+    ORBIT_TARGET: [0, 1, 0] as Vec3Tuple,
     CAMERA: {
-      POSITION: [4, 4, 6] as [number, number, number],
+      POSITION: [4, 4, 6] as Vec3Tuple,
       FOV: 50,
     },
     LIGHTING: {
       AMBIENT_INTENSITY: 0.4,
       DIRECTIONAL: {
-        POSITION: [8, 12, 6] as [number, number, number],
+        POSITION: [8, 12, 6] as Vec3Tuple,
         INTENSITY: 1.1,
         SHADOW_MAP_SIZE: 1024,
       },
@@ -29,6 +31,11 @@ export const GAME_CONFIG = {
     MOVEMENT: {
       MOVE_SPEED: 4,
       TURN_RATE_RAD_PER_SEC: 8,
+      INPUT_DEADZONE: 0.001,
     },
+  },
+  LOOP: {
+    FIXED_TICK_SECONDS: 1 / 60,
+    MAX_DELTA_SECONDS: 0.25,
   },
 }

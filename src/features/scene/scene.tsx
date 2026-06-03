@@ -2,9 +2,9 @@ import { Canvas } from '@react-three/fiber'
 import { Physics } from '@react-three/rapier'
 import { OrbitControls } from '@react-three/drei'
 import { GAME_CONFIG } from '../../data/game-config'
-import { Character } from '../character/Character'
-import { Floor } from './Floor'
-import { GameLoop } from '../../app/GameLoop'
+import { Character } from '../character/character'
+import { Floor } from './floor'
+import { GameLoop } from '../../app/game-loop'
 
 const { BACKGROUND_COLOR, ORBIT_TARGET, CAMERA, LIGHTING } = GAME_CONFIG.SCENE
 

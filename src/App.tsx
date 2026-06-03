@@ -1,5 +1,5 @@
 import { KeyboardControls } from '@react-three/drei'
-import { Scene } from './view/scene/Scene'
+import { Scene } from './features/scene/scene'
 import { movementKeyboardMap } from './platform/input/keyboard-map'
 
 function App() {

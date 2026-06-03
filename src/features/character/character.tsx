@@ -6,13 +6,9 @@ import {
 } from '@react-three/rapier'
 import { type Group } from 'three'
 import { world } from '../../core/world'
-import { Facing, MoveInput, Player } from '../../core/character/traits'
+import { spawnPlayer } from '../../core/actions/player-actions'
 import { GAME_CONFIG } from '../../data/game-config'
-import { CharacterModel } from './CharacterModel'
-import {
-  registerCharacterHandles,
-  unregisterCharacterHandles,
-} from './character-handles'
+import { CharacterModel } from './character-model'
 
 const { CAPSULE, SPAWN_HEIGHT } = GAME_CONFIG.CHARACTER
 const MODEL_OFFSET_Y = -(CAPSULE.HALF_HEIGHT + CAPSULE.RADIUS)
@@ -25,26 +21,8 @@ export function Character() {
     const body = bodyRef.current
     const group = modelGroupRef.current
     if (!body || !group) return
-
-    const entity = world.spawn(Player, MoveInput, Facing)
-    registerCharacterHandles(entity, {
-      physics: {
-        setHorizontalVelocity: (vx, vz) => {
-          const current = body.linvel()
-          body.setLinvel({ x: vx, y: current.y, z: vz }, true)
-        },
-      },
-      visual: {
-        setYaw: (angle) => {
-          group.rotation.y = angle
-        },
-      },
-    })
-
-    return () => {
-      unregisterCharacterHandles(entity)
-      entity.destroy()
-    }
+    const entity = spawnPlayer(world, body, group)
+    return () => entity.destroy()
   }, [])
 
   return (
