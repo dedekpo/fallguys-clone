@@ -3,6 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useKeyboardControls } from '@react-three/drei'
 import { useRapier } from '@react-three/rapier'
 import { world } from '../core/world'
+import { runAnimationPhase } from '../core/systems/animation-system'
 import { runCameraInputPhase } from '../core/systems/camera-input-system'
 import { runCameraFollowPhase } from '../core/systems/camera-follow-system'
 import {
@@ -39,6 +40,7 @@ export function GameLoop() {
     }
 
     runSyncTransformPhase(world)
+    runAnimationPhase(world)
     runCameraFollowPhase(world, camera, delta)
   })
 

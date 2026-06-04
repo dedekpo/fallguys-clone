@@ -1,9 +1,9 @@
 import { type World } from 'koota'
 import { CameraRig } from '../traits/camera'
-import { JumpInput, MoveInput, Player } from '../traits/character'
+import { JumpInput, MoveInput, Player, RunIntent } from '../traits/character'
 import { normalize2D, rotateXZByYaw } from '../math/vec'
 
-export type MoveControl = 'forward' | 'back' | 'left' | 'right' | 'jump'
+export type MoveControl = 'forward' | 'back' | 'left' | 'right' | 'jump' | 'run'
 
 export type MoveKeyState = Record<MoveControl, boolean>
 
@@ -16,6 +16,10 @@ export function runCharacterInputPhase(world: World, keys: MoveKeyState) {
     const [worldX, worldZ] = rotateXZByYaw(localX, localZ, rig.yaw)
     input.x = worldX
     input.z = worldZ
+  })
+
+  world.query(Player, RunIntent).updateEach(([intent]) => {
+    intent.wantsToRun = keys.run
   })
 
   world.query(Player, JumpInput).updateEach(([jump]) => {

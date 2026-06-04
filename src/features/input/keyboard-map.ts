@@ -7,4 +7,5 @@ export const movementKeyboardMap: KeyboardControlsEntry<MoveControl>[] = [
   { name: 'left', keys: ['ArrowLeft', 'KeyA'] },
   { name: 'right', keys: ['ArrowRight', 'KeyD'] },
   { name: 'jump', keys: ['Space'] },
+  { name: 'run', keys: ['ShiftLeft', 'ShiftRight'] },
 ]

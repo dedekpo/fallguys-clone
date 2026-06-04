@@ -28,9 +28,11 @@ export const GAME_CONFIG = {
       HALF_HEIGHT: 0.4,
     },
     MOVEMENT: {
-      MOVE_SPEED: 4,
+      WALK_SPEED: 2.5,
+      RUN_SPEED: 5,
       TURN_RATE_RAD_PER_SEC: 8,
       INPUT_DEADZONE: 0.001,
+      IDLE_VELOCITY_THRESHOLD: 0.05,
     },
     JUMP: {
       IMPULSE_VELOCITY: 6,
@@ -40,6 +42,9 @@ export const GAME_CONFIG = {
   LOOP: {
     FIXED_TICK_SECONDS: 1 / 60,
     MAX_DELTA_SECONDS: 0.25,
+  },
+  ANIMATION: {
+    CROSSFADE_DURATION: 0.2,
   },
   CAMERA: {
     DISTANCE: 6,
