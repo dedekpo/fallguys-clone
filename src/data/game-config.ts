@@ -3,9 +3,8 @@ import { type Vec3Tuple } from '../core/math/vec'
 export const GAME_CONFIG = {
   SCENE: {
     BACKGROUND_COLOR: '#1b2030',
-    ORBIT_TARGET: [0, 1, 0] as Vec3Tuple,
     CAMERA: {
-      POSITION: [4, 4, 6] as Vec3Tuple,
+      POSITION: [0, 4, 6] as Vec3Tuple,
       FOV: 50,
     },
     LIGHTING: {
@@ -41,5 +40,15 @@ export const GAME_CONFIG = {
   LOOP: {
     FIXED_TICK_SECONDS: 1 / 60,
     MAX_DELTA_SECONDS: 0.25,
+  },
+  CAMERA: {
+    DISTANCE: 6,
+    TARGET_HEIGHT: 1.8,
+    INITIAL_YAW: 0,
+    INITIAL_PITCH: 0.45,
+    MIN_PITCH: 0.08,
+    MAX_PITCH: 1.2,
+    MOUSE_SENSITIVITY: 0.0025,
+    FOLLOW_LERP_RATE: 10,
   },
 }

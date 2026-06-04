@@ -1,8 +1,10 @@
 import { useRef } from 'react'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { useKeyboardControls } from '@react-three/drei'
 import { useRapier } from '@react-three/rapier'
 import { world } from '../core/world'
+import { runCameraInputPhase } from '../core/systems/camera-input-system'
+import { runCameraFollowPhase } from '../core/systems/camera-follow-system'
 import {
   runCharacterInputPhase,
   type MoveControl,
@@ -11,6 +13,7 @@ import { runCharacterMovementPhase } from '../core/systems/character-movement-sy
 import { runGroundCheckPhase } from '../core/systems/ground-check-system'
 import { runPhysicsApplyPhase } from '../core/systems/physics-apply-system'
 import { runSyncTransformPhase } from '../core/systems/sync-transform-system'
+import { usePointerMouseLook } from '../features/input/use-pointer-mouse-look'
 import { GAME_CONFIG } from '../data/game-config'
 
 const { FIXED_TICK_SECONDS, MAX_DELTA_SECONDS } = GAME_CONFIG.LOOP
@@ -18,10 +21,14 @@ const { FIXED_TICK_SECONDS, MAX_DELTA_SECONDS } = GAME_CONFIG.LOOP
 export function GameLoop() {
   const [, getKeys] = useKeyboardControls<MoveControl>()
   const { world: rapierWorld, rapier } = useRapier()
+  const camera = useThree((s) => s.camera)
+  const consumeMouseDelta = usePointerMouseLook()
   const accumulator = useRef(0)
 
   useFrame((_, delta) => {
     accumulator.current += Math.min(delta, MAX_DELTA_SECONDS)
+
+    runCameraInputPhase(world, consumeMouseDelta())
 
     while (accumulator.current >= FIXED_TICK_SECONDS) {
       accumulator.current -= FIXED_TICK_SECONDS
@@ -32,6 +39,7 @@ export function GameLoop() {
     }
 
     runSyncTransformPhase(world)
+    runCameraFollowPhase(world, camera, delta)
   })
 
   return null

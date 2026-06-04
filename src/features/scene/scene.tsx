@@ -1,12 +1,11 @@
 import { Canvas } from "@react-three/fiber";
 import { Physics } from "@react-three/rapier";
-import { OrbitControls } from "@react-three/drei";
 import { GAME_CONFIG } from "../../data/game-config";
 import { Character } from "../character/character";
 import { Floor } from "./floor";
 import { GameLoop } from "../../app/game-loop";
 
-const { BACKGROUND_COLOR, ORBIT_TARGET, CAMERA, LIGHTING } = GAME_CONFIG.SCENE;
+const { BACKGROUND_COLOR, CAMERA, LIGHTING } = GAME_CONFIG.SCENE;
 
 export function Scene() {
   return (
@@ -25,7 +24,6 @@ export function Scene() {
         <Character />
         <GameLoop />
       </Physics>
-      <OrbitControls target={ORBIT_TARGET} />
     </Canvas>
   );
 }

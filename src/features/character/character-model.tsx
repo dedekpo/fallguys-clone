@@ -11,34 +11,34 @@ import { useGLTF, useAnimations } from "@react-three/drei";
 import { type GLTF, SkeletonUtils } from "three-stdlib";
 
 type ActionName =
-  | "FG_Dive_GetUp"
-  | "FG_Dive_Land"
-  | "FG_Dive_Loop"
-  | "FG_Dive_Start"
-  | "FG_Fall_A"
-  | "FG_Idle_A"
-  | "FG_Jump_MidAir_A"
-  | "FG_Jump_Start_A"
-  | "FG_Landing_A"
-  | "FG_Ragdoll_A"
-  | "FG_Run_A"
+  | "FG_Dive_Start" // When the player is in the air and press space to dive. It should play the dive start animation and then the dive loop animation
+  | "FG_Dive_Loop" // Should be played exactly when the dive start animation ends and the player is still in the air
+  | "FG_Dive_Land" // If the player is in dive mode and lands on the ground, it should play the dive land animation
+  | "FG_Dive_GetUp" // Should play after the dive land ends
+  | "FG_Idle_A" // The idle animation, should play when the player is not moving
+  | "FG_Fall_A" // When the player is falling from a big height and it's airborne for a long time
+  | "FG_Jump_MidAir_A" // The animation of the animation mid air, should play exactly when the jump start animation ends and the player is still in the air
+  | "FG_Jump_Start_A" // The start of the jump animation, it's triggered when the player presses space to jump
+  | "FG_Landing_A" // Should trigger when the player lands on the ground after jumping and it's airborne for a while, like a hard landing
+  | "FG_Ragdoll_A" // Not clear if it's going to be used, let it be for now
+  | "FG_Run_A" // Run is triggered when the player presses shift to run
   // | "FG_Run_Decline_A" Commented out because it's not going to be used
   // | "FG_Run_Decline_Left_A"
   // | "FG_Run_Decline_Right_A"
   // | "FG_Run_Incline_A"
   // | "FG_Run_Incline_left_A"
   // | "FG_Run_Incline_right_A"
-  | "FG_Run_Left_Variant01_A"
-  | "FG_Run_Right_Variant01_A"
-  | "FG_Walk_A"
-  // | "FG_Walk_Decline_A"
-  // | "FG_Walk_Decline_Left_A"
-  // | "FG_Walk_Decline_Right_A"
-  // | "FG_Walk_Incline_A"
-  // | "FG_Walk_Incline_Left_A"
-  // | "FG_Walk_Incline_Right_A"
-  | "FG_Walk_Left_A"
-  | "FG_Walk_Right_A";
+  // | "FG_Run_Left_Variant01_A"
+  // | "FG_Run_Right_Variant01_A"
+  | "FG_Walk_A"; // Walk is the default animation when moving
+// | "FG_Walk_Decline_A"
+// | "FG_Walk_Decline_Left_A"
+// | "FG_Walk_Decline_Right_A"
+// | "FG_Walk_Incline_A"
+// | "FG_Walk_Incline_Left_A"
+// | "FG_Walk_Incline_Right_A"
+// | "FG_Walk_Left_A"
+// | "FG_Walk_Right_A";
 
 interface GLTFAction extends THREE.AnimationClip {
   name: ActionName;
