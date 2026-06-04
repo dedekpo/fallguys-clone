@@ -33,6 +33,10 @@ export const GAME_CONFIG = {
       TURN_RATE_RAD_PER_SEC: 8,
       INPUT_DEADZONE: 0.001,
     },
+    JUMP: {
+      IMPULSE_VELOCITY: 6,
+      GROUND_CHECK_DISTANCE: 0.1,
+    },
   },
   LOOP: {
     FIXED_TICK_SECONDS: 1 / 60,

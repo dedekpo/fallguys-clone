@@ -1,12 +1,12 @@
-import { Canvas } from '@react-three/fiber'
-import { Physics } from '@react-three/rapier'
-import { OrbitControls } from '@react-three/drei'
-import { GAME_CONFIG } from '../../data/game-config'
-import { Character } from '../character/character'
-import { Floor } from './floor'
-import { GameLoop } from '../../app/game-loop'
+import { Canvas } from "@react-three/fiber";
+import { Physics } from "@react-three/rapier";
+import { OrbitControls } from "@react-three/drei";
+import { GAME_CONFIG } from "../../data/game-config";
+import { Character } from "../character/character";
+import { Floor } from "./floor";
+import { GameLoop } from "../../app/game-loop";
 
-const { BACKGROUND_COLOR, ORBIT_TARGET, CAMERA, LIGHTING } = GAME_CONFIG.SCENE
+const { BACKGROUND_COLOR, ORBIT_TARGET, CAMERA, LIGHTING } = GAME_CONFIG.SCENE;
 
 export function Scene() {
   return (
@@ -20,12 +20,12 @@ export function Scene() {
         shadow-mapSize-width={LIGHTING.DIRECTIONAL.SHADOW_MAP_SIZE}
         shadow-mapSize-height={LIGHTING.DIRECTIONAL.SHADOW_MAP_SIZE}
       />
-      <Physics debug>
+      <Physics gravity={[0, -20, 0]} debug>
         <Floor />
         <Character />
+        <GameLoop />
       </Physics>
-      <GameLoop />
       <OrbitControls target={ORBIT_TARGET} />
     </Canvas>
-  )
+  );
 }

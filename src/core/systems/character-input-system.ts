@@ -1,8 +1,8 @@
 import { type World } from 'koota'
-import { MoveInput, Player } from '../traits/character'
+import { JumpInput, MoveInput, Player } from '../traits/character'
 import { normalize2D } from '../math/vec'
 
-export type MoveControl = 'forward' | 'back' | 'left' | 'right'
+export type MoveControl = 'forward' | 'back' | 'left' | 'right' | 'jump'
 
 export type MoveKeyState = Record<MoveControl, boolean>
 
@@ -14,5 +14,9 @@ export function runCharacterInputPhase(world: World, keys: MoveKeyState) {
   world.query(Player, MoveInput).updateEach(([input]) => {
     input.x = x
     input.z = z
+  })
+
+  world.query(Player, JumpInput).updateEach(([jump]) => {
+    if (keys.jump) jump.requested = true
   })
 }
