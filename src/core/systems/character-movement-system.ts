@@ -1,6 +1,6 @@
 import { type World } from 'koota'
-import { Facing, MoveInput, Player, Velocity } from '../character/traits'
-import { approachAngle } from '../character/movement-math'
+import { Facing, MoveInput, Player, Velocity } from '../traits/character'
+import { approachAngle } from '../math/angle'
 import { GAME_CONFIG } from '../../data/game-config'
 
 export function runCharacterMovementPhase(world: World, dt: number) {

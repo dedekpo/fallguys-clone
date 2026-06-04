@@ -1,6 +1,6 @@
 import { type World } from 'koota'
-import { Facing } from '../character/traits'
-import { VisualGroupRef } from '../character/view-refs'
+import { Facing } from '../traits/character'
+import { VisualGroupRef } from '../traits/view-refs'
 
 export function runSyncTransformPhase(world: World) {
   world.query(Facing, VisualGroupRef).updateEach(([facing, ref]) => {

@@ -1,6 +1,6 @@
 import { type World } from 'koota'
-import { Player, Velocity } from '../character/traits'
-import { PhysicsBodyRef } from '../character/view-refs'
+import { Player, Velocity } from '../traits/character'
+import { PhysicsBodyRef } from '../traits/view-refs'
 
 export function runPhysicsApplyPhase(world: World) {
   world.query(Player, Velocity, PhysicsBodyRef).updateEach(([vel, ref]) => {

@@ -1,7 +1,10 @@
 import { type World } from 'koota'
-import { MoveInput, Player } from '../character/traits'
-import { type MoveKeyState } from '../character/input-types'
+import { MoveInput, Player } from '../traits/character'
 import { normalize2D } from '../math/vec'
+
+export type MoveControl = 'forward' | 'back' | 'left' | 'right'
+
+export type MoveKeyState = Record<MoveControl, boolean>
 
 export function runCharacterInputPhase(world: World, keys: MoveKeyState) {
   const rawX = (keys.right ? 1 : 0) - (keys.left ? 1 : 0)
